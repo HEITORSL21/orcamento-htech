@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>HTECH • Tecnologia & Manutenção Premium</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth; /* rolagem suave nativa */
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0e14;
+      color: #eef3ff;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    /* Utilitários */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 3;
+    }
+
+    section {
+      position: relative;
+      padding: 80px 0;
+      isolation: isolate;
+    }
+
+    /* Fundo tecnológico animado (Hero e global) */
+    .bg-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(0, 180, 255, 0.08) 0%, transparent 40%),
+                  radial-gradient(circle at 80% 70%, rgba(120, 0, 255, 0.08) 0%, transparent 45%);
+    }
+
+    .floating-shapes {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .shape {
+      position: absolute;
+      background: rgba(0, 212, 255, 0.15);
+      border-radius: 50%;
+      filter: blur(60px);
+      animation: float 18s infinite alternate ease-in-out;
+    }
+
+    .shape-1 { width: 400px; height: 400px; top: -100px; left: -100px; background: #0066ff20; }
+    .shape-2 { width: 500px; height: 500px; bottom: -150px; right: -50px; background: #a020f030; animation-duration: 22s; }
+    .shape-3 { width: 300px; height: 300px; top: 40%; right: 10%; background: #00c8ff20; animation-duration: 15s; }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 40px) scale(1.1); }
+    }
+
+    /* Cards e painéis */
+    .glass-card {
+      background: rgba(18, 25, 40, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 255, 255, 0.15);
+      border-radius: 32px;
+      box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 200, 255, 0.1) inset;
+      padding: 32px;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      box-shadow: 0 30px 50px -10px #00000080, 0 0 0 1.5px #00e0ff40 inset;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(145deg, #112236, #0a121f);
+      border: 1px solid #2a4a6a;
+      color: white;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px #00000060, 0 0 0 1px #3d7eb3 inset;
+      transition: all 0.25s;
+      backdrop-filter: blur(4px);
+      text-decoration: none; /* remove sublinhado dos links */
+    }
+
+    .btn-primary {
+      background: linear-gradient(145deg, #0066ff, #0040aa);
+      border: 1px solid #7fc4ff;
+      box-shadow: 0 0 15px #0066ff80, 0 4px 12px #00000050;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(145deg, #1a7cff, #0055cc);
+      box-shadow: 0 0 25px #3d9cff, 0 6px 16px #000;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-glow {
+      border: 1px solid #2dd4ff;
+      background: transparent;
+      box-shadow: 0 0 12px #00c8ff40;
+    }
+
+    /* Pulsação leve */
+    .pulse-glow {
+      animation: softPulse 3s infinite;
+    }
+
+    @keyframes softPulse {
+      0% { box-shadow: 0 0 5px #00a6ff40, 0 0 20px #0066ff20; }
+      50% { box-shadow: 0 0 18px #3aa8ff, 0 0 30px #3d7eff60; }
+      100% { box-shadow: 0 0 5px #00a6ff40, 0 0 20px #0066ff20; }
+    }
+
+    /* Títulos */
+    .section-title {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+      background: linear-gradient(to right, #fff, #b0e0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .badge {
+      background: #00c2ff20;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid #00dcff50;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding-top: 20px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 4.2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-glow {
+      text-shadow: 0 0 30px #0088ff;
+    }
+
+    .laptop-illustration {
+      display: flex;
+      justify-content: center;
+      filter: drop-shadow(0 20px 30px #00000080);
+    }
+
+    .laptop-mock {
+      background: #1e2a3a;
+      padding: 16px 16px 8px;
+      border-radius: 24px 24px 16px 16px;
+      border: 1px solid #3f6682;
+      box-shadow: 0 30px 40px -10px black, 0 0 30px #0080ff30;
+      transform: perspective(800px) rotateY(-4deg);
+      transition: transform 0.3s;
+    }
+
+    .laptop-mock:hover {
+      transform: perspective(800px) rotateY(-2deg) translateY(-6px);
+    }
+
+    .laptop-screen {
+      width: 260px;
+      height: 170px;
+      background: linear-gradient(145deg, #0e1a26, #162b3b);
+      border-radius: 12px 12px 4px 4px;
+      border: 2px solid #1e3a4e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7fc9ff;
+      font-size: 1.8rem;
+    }
+
+    /* Seção serviço notebook */
+    .service-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .price-block {
+      background: #0f1a26c0;
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 24px;
+      border-left: 6px solid #00b4ff;
+      box-shadow: 0 10px 20px #00000030;
+    }
+
+    .price-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed #2e4b66;
+    }
+
+    .total-final {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #b9ecff;
+    }
+
+    /* Condição pagamento */
+    .payment-card {
+      background: linear-gradient(135deg, #0e2233, #08131e);
+      border-radius: 32px;
+      padding: 28px;
+      border: 1px solid #4d9fff;
+      box-shadow: 0 0 30px #0044ff30;
+      animation: borderPulse 4s infinite;
+    }
+
+    @keyframes borderPulse {
+      0%,100% { border-color: #4d9fff; box-shadow: 0 0 20px #0066ff40; }
+      50% { border-color: #a0d0ff; box-shadow: 0 0 35px #2a9dff; }
+    }
+
+    /* PIX principal */
+    .pix-main-card {
+      background: #0b1622e0;
+      backdrop-filter: blur(16px);
+      border-radius: 40px;
+      padding: 36px;
+      border: 1.5px solid #1eb6ff;
+      box-shadow: 0 0 45px #0077ff50, 0 0 8px #ffffff30 inset;
+    }
+
+    .copy-feedback {
+      margin-top: 10px;
+      color: #a3f0ff;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    /* Seção celular — estilo esfumaçado */
+    .section-phone {
+      background: radial-gradient(circle at 80% 30%, #2a1e3c10, #0d1420 90%);
+      backdrop-filter: blur(30px);
+      position: relative;
+    }
+
+    .phone-3d-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .phone-3d {
+      width: 280px;
+      height: 560px;
+      background: #0a0f17;
+      border-radius: 48px;
+      padding: 14px 6px;
+      box-shadow: 0 40px 60px -10px #000, 0 0 0 2px #2f6080, 0 0 40px #0080ff80 inset, 0 25px 40px -10px #000000dd;
+      transform: perspective(1200px) rotateY(-8deg) rotateX(2deg);
+      transition: all 0.3s;
+      border: 1px solid #a0d0ff;
+    }
+
+    .phone-screen {
+      background: #101a24;
+      height: 100%;
+      border-radius: 36px;
+      padding: 20px 12px;
+      background-image: radial-gradient(circle at 20% 30%, #203a50, #0b131e);
+      box-shadow: inset 0 0 40px #000000b0, 0 0 10px #3da5ff;
+      border: 1px solid #4b89b0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      color: white;
+      font-size: 0.8rem;
+      margin-bottom: 20px;
+    }
+
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      background: #0088ff40;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #7fc9ff;
+    }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 3rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .container {
+        padding: 0 20px;
+      }
+      .glass-card {
+        padding: 24px;
+      }
+      .phone-3d {
+        width: 240px;
+        height: 480px;
+      }
+    }
+
+    /* outros */
+    .value-highlight {
+      color: #9dd6ff;
+      font-weight: 700;
+    }
+
+    .copy-btn {
+      background: #102433;
+      border: 1px solid #1e90ff;
+    }
+
+    .toast-message {
+      background: #002b4e;
+      padding: 10px 20px;
+      border-radius: 40px;
+      border-left: 4px solid #0cf;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      color: #7f9fbf;
+    }
+  </style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="floating-shapes">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+</div>
+
+<!-- HERO PRINCIPAL -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="badge"><i class="fas fa-bolt" style="margin-right: 8px;"></i> HTECH • desde 2018</span>
+        <h1 class="hero-glow">Tecnologia que<br>acelera o futuro</h1>
+        <p style="font-size: 1.2rem; margin-bottom: 24px; max-width: 500px; color: #c2dfff;">
+          Serviços técnicos especializados, valores transparentes e pagamento facilitado. Notebook, desktop e mobile.
+        </p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <a href="#servico-notebook" class="btn btn-primary scroll-link"><i class="fas fa-laptop"></i> Ver orçamento</a>
+          <a href="#pix-principal" class="btn btn-outline-glow scroll-link"><i class="fas fa-qrcode"></i> PIX</a>
+        </div>
+      </div>
+      <div class="laptop-illustration">
+        <div class="laptop-mock">
+          <div class="laptop-screen">
+            <i class="fas fa-microchip" style="filter: drop-shadow(0 0 10px #0cf);"></i> HTECH
+          </div>
+          <div style="display: flex; justify-content: center; margin-top: 6px;">
+            <div style="width: 60px; height: 6px; background: #2a4b66; border-radius: 10px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO: SERVIÇO NO NOTEBOOK (KACILMA) -->
+<section id="servico-notebook">
+  <div class="container">
+    <div class="glass-card">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+        <i class="fas fa-user-astronaut" style="font-size: 2.5rem; color: #7fc9ff;"></i>
+        <h2 class="section-title" style="margin-bottom: 0;">Cliente · KACILMA</h2>
+      </div>
+      <p style="font-size: 1.2rem; margin-bottom: 16px;"><i class="fas fa-tools" style="margin-right: 12px;"></i>Samsung Laptop-B450i5TV • Sem ligar</p>
+      <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; flex-wrap: wrap;">
+        <div>
+          <ul style="list-style: none; margin-bottom: 20px;">
+            <li style="margin-bottom: 12px;"><i class="fas fa-check-circle" style="color: #2ecc71; margin-right: 10px;"></i>Problema identificado: cabo de força 3 pinos do carregador</li>
+            <li style="margin-bottom: 12px;"><i class="fas fa-check-circle" style="color: #2ecc71; margin-right: 10px;"></i>Substituição da peça + formatação completa</li>
+            <li style="margin-bottom: 12px;"><i class="fas fa-gift" style="color: #f1c40f; margin-right: 10px;"></i>Ativação do Windows <strong>brinde</strong></li>
+            <li style="margin-bottom: 12px;"><i class="fas fa-tags" style="color: #9b59b6; margin-right: 10px;"></i>Desconto por cliente conhecido aplicado</li>
+          </ul>
+        </div>
+        <div class="price-block">
+          <div class="price-line"><span>Cabo força 3 pinos:</span> <span>R$ 17,00</span></div>
+          <div class="price-line"><span>Serviço técnico (formatação+diagnóstico):</span> <span>R$ 120,00</span></div>
+          <div class="price-line"><span style="color: #9bd5ff;">Desconto fidelidade:</span> <span style="color: #6f9;">- R$ 37,00</span></div>
+          <div class="price-line" style="border-bottom: none; margin-top: 12px; font-size: 1.4rem;">
+            <strong>Total final:</strong> 
+            <strong class="total-final">R$ 100,00</strong>
+          </div>
+          <div style="margin-top: 16px; background: #00446630; padding: 12px; border-radius: 20px;">
+            <i class="fas fa-credit-card"></i> Peça + mão de obra com garantia
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONDIÇÃO DE PAGAMENTO -->
+<section style="padding: 40px 0;">
+  <div class="container">
+    <div class="payment-card pulse-glow" style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap;">
+      <div style="font-size: 3rem; color: #ffd966;"><i class="fas fa-hand-holding-usd"></i></div>
+      <div>
+        <h3 style="font-size: 2rem; margin-bottom: 8px;">Pagamento facilitado</h3>
+        <p style="font-size: 1.2rem;"><i class="fas fa-check-circle" style="color:#2ecc71;"></i> 50% de entrada + 50% após conclusão</p>
+        <p style="font-size: 1.2rem;"><i class="fas fa-check-circle" style="color:#2ecc71;"></i> Ou pagamento total à vista (entrada)</p>
+        <p style="margin-top: 12px;"><i class="fas fa-money-bill-wave"></i> Aceitamos PIX ou dinheiro em espécie</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO PIX PRINCIPAL -->
+<section id="pix-principal" style="padding-top: 20px;">
+  <div class="container">
+    <div class="pix-main-card">
+      <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 28px;">
+        <i class="fas fa-pix" style="font-size: 3rem; color: #00b8ff; filter: drop-shadow(0 0 20px #0cf);"></i>
+        <h2 style="font-size: 2.5rem;">PIX HTECH</h2>
+      </div>
+      <p style="margin-bottom: 20px;">Chave copia e cola (pagamento principal)</p>
+      <div style="background: #05121e; padding: 18px; border-radius: 28px; word-break: break-all; border: 1px solid #2479b0;">
+        <code style="color: #b4e4ff;">00020126570014br.gov.bcb.pix0114+55869995961340217HTech- Manutencao5204000053039865406100.005802BR5924LUCIANO VIEIRA DE ARAUJO6009Sao Paulo62290525REC69E2DA986FC4D7759375256304D7E0</code>
+      </div>
+      <div style="display: flex; gap: 16px; margin-top: 24px; flex-wrap: wrap;">
+        <button class="btn btn-primary copy-pix-btn" data-pix="00020126570014br.gov.bcb.pix0114+55869995961340217HTech- Manutencao5204000053039865406100.005802BR5924LUCIANO VIEIRA DE ARAUJO6009Sao Paulo62290525REC69E2DA986FC4D7759375256304D7E0">
+          <i class="fas fa-copy"></i> Copiar PIX (copia e cola)
+        </button>
+        <button class="btn copy-pix-btn" data-pix="86999596134" style="background: #163a55;">
+          <i class="fas fa-phone"></i> Copiar chave (telefone)
+        </button>
+      </div>
+      <div id="feedbackPrincipal" class="copy-feedback"><i class="fas fa-check"></i> PIX copiado com sucesso!</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO EXTRA: SERVIÇO FEITO NO CELULAR (3D) -->
+<section class="section-phone">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+      <div>
+        <span class="badge" style="background: #b200ff30; border-color: #cc88ff;"><i class="fas fa-mobile-alt"></i> Serviço mobile</span>
+        <h2 style="font-size: 2.6rem; margin: 20px 0; background: linear-gradient(135deg, #ffe6b0, #c3adff); -webkit-background-clip: text; background-clip: text; color: transparent;">Samsung Galaxy A30</h2>
+        <div class="glass-card" style="background: #191e30b0;">
+          <p><i class="fas fa-sync-alt"></i> Formatação completa + otimização</p>
+          <p><span style="font-size: 2.5rem; font-weight: 700;">R$ 30,00</span> <span style="text-decoration: line-through; opacity: 0.6;">R$ 60,00</span> <span class="badge">desconto especial</span></p>
+          <div style="margin: 24px 0;">
+            <p style="margin-bottom: 8px;"><i class="fas fa-pix"></i> PIX exclusivo para este serviço:</p>
+            <div style="background: #0e1424; padding: 16px; border-radius: 24px; word-break: break-all; border: 1px solid #b77eff;">
+              <code style="font-size: 0.8rem;">00020126690014br.gov.bcb.pix0114+55869995961340229Formatacao do Celular - HTECH520400005303986540530.005802BR5924LUCIANO VIEIRA DE ARAUJO6009Sao Paulo62290525REC69E2E00022D77846782251630447E2</code>
+            </div>
+            <button class="btn btn-outline-glow copy-phone-pix" style="margin-top: 16px; width: 100%;" data-phone-pix="00020126690014br.gov.bcb.pix0114+55869995961340229Formatacao do Celular - HTECH520400005303986540530.005802BR5924LUCIANO VIEIRA DE ARAUJO6009Sao Paulo62290525REC69E2E00022D77846782251630447E2">
+              <i class="fas fa-copy"></i> Copiar PIX do celular
+            </button>
+            <div id="feedbackPhone" class="copy-feedback"></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-3d-container">
+        <div class="phone-3d">
+          <div class="phone-screen">
+            <div class="status-bar">
+              <span>9:41</span>
+              <span><i class="fas fa-signal"></i> <i class="fas fa-wifi"></i> <i class="fas fa-battery-full"></i></span>
+            </div>
+            <div style="text-align: center; margin: 10px 0;">
+              <div class="app-icon" style="margin: 0 auto;"><i class="fas fa-shield-alt" style="font-size: 28px; color: #aad0ff;"></i></div>
+              <h4 style="margin-top: 12px;">HTECH Mobile</h4>
+              <p style="font-size: 0.9rem;">Formatação concluída</p>
+              <div style="background: #1a3550; padding: 12px; border-radius: 24px; margin-top: 20px;">
+                <i class="fas fa-check-circle" style="color: #2ecc71;"></i> Galaxy A30 • R$30
+              </div>
+            </div>
+            <div style="margin-top: auto; display: flex; justify-content: space-around; padding: 12px 0;">
+              <i class="fas fa-home"></i><i class="fas fa-cog"></i><i class="fas fa-user"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© HTECH — Excelência em manutenção tech • <i class="fas fa-bolt"></i> contato@htech.com</p>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    // Função de cópia PIX
+    function handleCopy(triggerSelector, pixDataAttr, feedbackId) {
+      const buttons = document.querySelectorAll(triggerSelector);
+      const feedbackEl = document.getElementById(feedbackId);
+      
+      buttons.forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          const pixString = btn.getAttribute(pixDataAttr);
+          if (!pixString) return;
+          try {
+            await navigator.clipboard.writeText(pixString);
+            if (feedbackEl) {
+              feedbackEl.style.opacity = '1';
+              feedbackEl.innerHTML = '<i class="fas fa-check-circle"></i> PIX copiado com sucesso!';
+              setTimeout(() => { feedbackEl.style.opacity = '0'; }, 2500);
+            }
+          } catch (err) {
+            if (feedbackEl) {
+              feedbackEl.style.opacity = '1';
+              feedbackEl.innerHTML = '❌ Erro ao copiar. Tente manualmente.';
+              setTimeout(() => { feedbackEl.style.opacity = '0'; }, 2000);
+            }
+          }
+        });
+      });
+    }
+
+    handleCopy('.copy-pix-btn', 'data-pix', 'feedbackPrincipal');
+    handleCopy('.copy-phone-pix', 'data-phone-pix', 'feedbackPhone');
+
+    // Efeito pulsante no card PIX
+    const pixSection = document.querySelector('.pix-main-card');
+    if(pixSection) {
+      setInterval(() => {
+        pixSection.style.transition = 'box-shadow 1.5s';
+        pixSection.style.boxShadow = '0 0 60px #0088ff80, 0 0 8px #ffffff50 inset';
+        setTimeout(() => pixSection.style.boxShadow = '0 0 45px #0077ff50, 0 0 8px #ffffff30 inset', 400);
+      }, 3000);
+    }
+
+    // Scroll suave reforçado para links internos (fallback)
+    const scrollLinks = document.querySelectorAll('.scroll-link');
+    scrollLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId.startsWith('#')) {
+          e.preventDefault();
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .copy-feedback {
+    min-height: 28px;
+    font-weight: 500;
+  }
+  .btn i {
+    pointer-events: none;
+  }
+  code {
+    font-family: 'SF Mono', 'Menlo', monospace;
+  }
+  .section-phone .glass-card {
+    border: 1px solid #a97cf2;
+  }
+</style>
+</body>
+</html>
