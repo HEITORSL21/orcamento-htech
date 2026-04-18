@@ -17,7 +17,7 @@
     }
 
     html {
-      scroll-behavior: smooth; /* rolagem suave nativa */
+      scroll-behavior: smooth;
     }
 
     body {
@@ -34,7 +34,6 @@
       letter-spacing: -0.02em;
     }
 
-    /* Utilitários */
     .container {
       max-width: 1200px;
       margin: 0 auto;
@@ -49,7 +48,7 @@
       isolation: isolate;
     }
 
-    /* Fundo tecnológico animado (Hero e global) */
+    /* Fundo tecnológico animado */
     .bg-glow {
       position: fixed;
       top: 0;
@@ -86,7 +85,7 @@
       100% { transform: translate(30px, 40px) scale(1.1); }
     }
 
-    /* Cards e painéis */
+    /* Cards vidro */
     .glass-card {
       background: rgba(18, 25, 40, 0.7);
       backdrop-filter: blur(12px);
@@ -119,7 +118,7 @@
       box-shadow: 0 8px 20px -6px #00000060, 0 0 0 1px #3d7eb3 inset;
       transition: all 0.25s;
       backdrop-filter: blur(4px);
-      text-decoration: none; /* remove sublinhado dos links */
+      text-decoration: none;
     }
 
     .btn-primary {
@@ -140,7 +139,6 @@
       box-shadow: 0 0 12px #00c8ff40;
     }
 
-    /* Pulsação leve */
     .pulse-glow {
       animation: softPulse 3s infinite;
     }
@@ -151,7 +149,6 @@
       100% { box-shadow: 0 0 5px #00a6ff40, 0 0 20px #0066ff20; }
     }
 
-    /* Títulos */
     .section-title {
       font-size: 2.4rem;
       margin-bottom: 16px;
@@ -214,10 +211,6 @@
       transition: transform 0.3s;
     }
 
-    .laptop-mock:hover {
-      transform: perspective(800px) rotateY(-2deg) translateY(-6px);
-    }
-
     .laptop-screen {
       width: 260px;
       height: 170px;
@@ -231,14 +224,7 @@
       font-size: 1.8rem;
     }
 
-    /* Seção serviço notebook */
-    .service-summary {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      margin-top: 24px;
-    }
-
+    /* Bloco de preço */
     .price-block {
       background: #0f1a26c0;
       backdrop-filter: blur(8px);
@@ -261,7 +247,6 @@
       color: #b9ecff;
     }
 
-    /* Condição pagamento */
     .payment-card {
       background: linear-gradient(135deg, #0e2233, #08131e);
       border-radius: 32px;
@@ -276,7 +261,6 @@
       50% { border-color: #a0d0ff; box-shadow: 0 0 35px #2a9dff; }
     }
 
-    /* PIX principal */
     .pix-main-card {
       background: #0b1622e0;
       backdrop-filter: blur(16px);
@@ -294,18 +278,10 @@
       transition: opacity 0.2s;
     }
 
-    /* Seção celular — estilo esfumaçado */
+    /* Seção celular esfumaçada */
     .section-phone {
       background: radial-gradient(circle at 80% 30%, #2a1e3c10, #0d1420 90%);
       backdrop-filter: blur(30px);
-      position: relative;
-    }
-
-    .phone-3d-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 20px 0;
     }
 
     .phone-3d {
@@ -314,9 +290,8 @@
       background: #0a0f17;
       border-radius: 48px;
       padding: 14px 6px;
-      box-shadow: 0 40px 60px -10px #000, 0 0 0 2px #2f6080, 0 0 40px #0080ff80 inset, 0 25px 40px -10px #000000dd;
+      box-shadow: 0 40px 60px -10px #000, 0 0 0 2px #2f6080, 0 0 40px #0080ff80 inset;
       transform: perspective(1200px) rotateY(-8deg) rotateX(2deg);
-      transition: all 0.3s;
       border: 1px solid #a0d0ff;
     }
 
@@ -351,45 +326,23 @@
       border: 1px solid #7fc9ff;
     }
 
-    /* Responsivo */
+    /* Observação importante */
+    .obs-card {
+      background: linear-gradient(145deg, #142433, #0a1522);
+      border-left: 8px solid #f0b34b;
+      border-radius: 28px;
+      padding: 28px;
+      margin-top: 30px;
+      box-shadow: 0 10px 30px #00000060, 0 0 20px #ffb34720;
+    }
+
     @media (max-width: 768px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero h1 {
-        font-size: 3rem;
-      }
-      .section-title {
-        font-size: 2rem;
-      }
-      .container {
-        padding: 0 20px;
-      }
-      .glass-card {
-        padding: 24px;
-      }
-      .phone-3d {
-        width: 240px;
-        height: 480px;
-      }
-    }
-
-    /* outros */
-    .value-highlight {
-      color: #9dd6ff;
-      font-weight: 700;
-    }
-
-    .copy-btn {
-      background: #102433;
-      border: 1px solid #1e90ff;
-    }
-
-    .toast-message {
-      background: #002b4e;
-      padding: 10px 20px;
-      border-radius: 40px;
-      border-left: 4px solid #0cf;
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 3rem; }
+      .section-title { font-size: 2rem; }
+      .container { padding: 0 20px; }
+      .glass-card { padding: 24px; }
+      .phone-3d { width: 240px; height: 480px; }
     }
 
     footer {
@@ -436,7 +389,7 @@
   </div>
 </section>
 
-<!-- SEÇÃO: SERVIÇO NO NOTEBOOK (KACILMA) -->
+<!-- SEÇÃO SERVIÇO NOTEBOOK (KACILMA) -->
 <section id="servico-notebook">
   <div class="container">
     <div class="glass-card">
@@ -444,27 +397,53 @@
         <i class="fas fa-user-astronaut" style="font-size: 2.5rem; color: #7fc9ff;"></i>
         <h2 class="section-title" style="margin-bottom: 0;">Cliente · KACILMA</h2>
       </div>
-      <p style="font-size: 1.2rem; margin-bottom: 16px;"><i class="fas fa-tools" style="margin-right: 12px;"></i>Samsung Laptop-B450i5TV • Sem ligar</p>
+      <p style="font-size: 1.2rem; margin-bottom: 16px;"><i class="fas fa-tools" style="margin-right: 12px;"></i>Samsung Laptop-B450i5TV • sem ligar corretamente</p>
       <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; flex-wrap: wrap;">
         <div>
           <ul style="list-style: none; margin-bottom: 20px;">
-            <li style="margin-bottom: 12px;"><i class="fas fa-check-circle" style="color: #2ecc71; margin-right: 10px;"></i>Problema identificado: cabo de força 3 pinos do carregador</li>
-            <li style="margin-bottom: 12px;"><i class="fas fa-check-circle" style="color: #2ecc71; margin-right: 10px;"></i>Substituição da peça + formatação completa</li>
+            <li style="margin-bottom: 12px;"><i class="fas fa-check-circle" style="color: #2ecc71; margin-right: 10px;"></i>Leve mal contato na entrada de carregamento</li>
+            <li style="margin-bottom: 12px;"><i class="fas fa-check-circle" style="color: #2ecc71; margin-right: 10px;"></i>Problema relacionado ao cabo de força 3 pinos</li>
+            <li style="margin-bottom: 12px;"><i class="fas fa-check-circle" style="color: #2ecc71; margin-right: 10px;"></i>Análise e correção do mal contato</li>
             <li style="margin-bottom: 12px;"><i class="fas fa-gift" style="color: #f1c40f; margin-right: 10px;"></i>Ativação do Windows <strong>brinde</strong></li>
-            <li style="margin-bottom: 12px;"><i class="fas fa-tags" style="color: #9b59b6; margin-right: 10px;"></i>Desconto por cliente conhecido aplicado</li>
+            <li style="margin-bottom: 12px;"><i class="fas fa-tags" style="color: #9b59b6; margin-right: 10px;"></i>Desconto por cliente conhecido</li>
           </ul>
         </div>
         <div class="price-block">
-          <div class="price-line"><span>Cabo força 3 pinos:</span> <span>R$ 17,00</span></div>
-          <div class="price-line"><span>Serviço técnico (formatação+diagnóstico):</span> <span>R$ 120,00</span></div>
-          <div class="price-line"><span style="color: #9bd5ff;">Desconto fidelidade:</span> <span style="color: #6f9;">- R$ 37,00</span></div>
+          <div class="price-line"><span>Cabo de força 3 pinos:</span> <span>R$ 20,00</span></div>
+          <div class="price-line"><span>Análise e correção:</span> <span>R$ 70,00</span></div>
+          <div class="price-line"><span style="color: #9bd5ff;">Desconto fidelidade:</span> <span style="color: #6f9;">- R$ 20,00</span></div>
           <div class="price-line" style="border-bottom: none; margin-top: 12px; font-size: 1.4rem;">
             <strong>Total final:</strong> 
-            <strong class="total-final">R$ 100,00</strong>
+            <strong class="total-final">R$ 70,00</strong>
           </div>
           <div style="margin-top: 16px; background: #00446630; padding: 12px; border-radius: 20px;">
             <i class="fas fa-credit-card"></i> Peça + mão de obra com garantia
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OBSERVAÇÃO IMPORTANTE SOBRE O LEVE MAL CONTATO -->
+    <div class="obs-card">
+      <div style="display: flex; gap: 16px; align-items: flex-start;">
+        <i class="fas fa-exclamation-triangle" style="font-size: 2.2rem; color: #f7b731;"></i>
+        <div>
+          <h3 style="font-size: 1.8rem; margin-bottom: 16px; color: #ffe1a4;">Observação importante</h3>
+          <p style="margin-bottom: 20px; font-size: 1.1rem;">Existem duas formas de lidar com o leve mal contato na entrada de carregamento:</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div style="background: #0e1e2c; padding: 20px; border-radius: 20px; border: 1px solid #3c6985;">
+              <i class="fas fa-clock" style="color: #6c9; margin-bottom: 10px;"></i>
+              <h4>Opção 1 · Provisória</h4>
+              <p>Apenas corrigir o leve mal contato. Melhor opção temporária, ideal para uso na lanchonete. Mais econômica e prática.</p>
+            </div>
+            <div style="background: #0e1e2c; padding: 20px; border-radius: 20px; border: 1px solid #b8863c;">
+              <i class="fas fa-tools" style="color: #f9a826; margin-bottom: 10px;"></i>
+              <h4>Opção 2 · Definitiva</h4>
+              <p>Troca da entrada DC Power Jack (serviço terceirizado). Solução completa e permanente.</p>
+              <p style="margin-top: 12px;"><strong>Valor com terceiros: R$ 150,00</strong></p>
+            </div>
+          </div>
+          <p style="margin-top: 20px; opacity: 0.9;"><i class="fas fa-info-circle"></i> A opção 1 já está considerada no orçamento acima. Caso deseje a troca definitiva, entre em contato.</p>
         </div>
       </div>
     </div>
@@ -511,7 +490,7 @@
   </div>
 </section>
 
-<!-- SEÇÃO EXTRA: SERVIÇO FEITO NO CELULAR (3D) -->
+<!-- SEÇÃO EXTRA: SERVIÇO NO CELULAR (3D) -->
 <section class="section-phone">
   <div class="container">
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
@@ -533,7 +512,7 @@
           </div>
         </div>
       </div>
-      <div class="phone-3d-container">
+      <div class="phone-3d-container" style="display: flex; justify-content: center;">
         <div class="phone-3d">
           <div class="phone-screen">
             <div class="status-bar">
@@ -567,79 +546,54 @@
 <script>
   (function() {
     // Função de cópia PIX
-    function handleCopy(triggerSelector, pixDataAttr, feedbackId) {
-      const buttons = document.querySelectorAll(triggerSelector);
-      const feedbackEl = document.getElementById(feedbackId);
-      
-      buttons.forEach(btn => {
-        btn.addEventListener('click', async (e) => {
-          const pixString = btn.getAttribute(pixDataAttr);
-          if (!pixString) return;
+    function handleCopy(selector, attr, feedbackId) {
+      document.querySelectorAll(selector).forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const pix = btn.getAttribute(attr);
+          if (!pix) return;
           try {
-            await navigator.clipboard.writeText(pixString);
-            if (feedbackEl) {
-              feedbackEl.style.opacity = '1';
-              feedbackEl.innerHTML = '<i class="fas fa-check-circle"></i> PIX copiado com sucesso!';
-              setTimeout(() => { feedbackEl.style.opacity = '0'; }, 2500);
+            await navigator.clipboard.writeText(pix);
+            const fb = document.getElementById(feedbackId);
+            if (fb) {
+              fb.style.opacity = '1';
+              fb.innerHTML = '<i class="fas fa-check-circle"></i> PIX copiado com sucesso!';
+              setTimeout(() => fb.style.opacity = '0', 2500);
             }
           } catch (err) {
-            if (feedbackEl) {
-              feedbackEl.style.opacity = '1';
-              feedbackEl.innerHTML = '❌ Erro ao copiar. Tente manualmente.';
-              setTimeout(() => { feedbackEl.style.opacity = '0'; }, 2000);
+            const fb = document.getElementById(feedbackId);
+            if (fb) {
+              fb.style.opacity = '1';
+              fb.innerHTML = '❌ Erro ao copiar. Tente manualmente.';
+              setTimeout(() => fb.style.opacity = '0', 2000);
             }
           }
         });
       });
     }
-
     handleCopy('.copy-pix-btn', 'data-pix', 'feedbackPrincipal');
     handleCopy('.copy-phone-pix', 'data-phone-pix', 'feedbackPhone');
 
-    // Efeito pulsante no card PIX
-    const pixSection = document.querySelector('.pix-main-card');
-    if(pixSection) {
-      setInterval(() => {
-        pixSection.style.transition = 'box-shadow 1.5s';
-        pixSection.style.boxShadow = '0 0 60px #0088ff80, 0 0 8px #ffffff50 inset';
-        setTimeout(() => pixSection.style.boxShadow = '0 0 45px #0077ff50, 0 0 8px #ffffff30 inset', 400);
-      }, 3000);
-    }
-
-    // Scroll suave reforçado para links internos (fallback)
-    const scrollLinks = document.querySelectorAll('.scroll-link');
-    scrollLinks.forEach(link => {
+    // Scroll suave reforçado
+    document.querySelectorAll('.scroll-link').forEach(link => {
       link.addEventListener('click', function(e) {
-        const targetId = this.getAttribute('href');
-        if (targetId && targetId.startsWith('#')) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
           e.preventDefault();
-          const targetElement = document.querySelector(targetId);
-          if (targetElement) {
-            targetElement.scrollIntoView({
-              behavior: 'smooth',
-              block: 'start'
-            });
-          }
+          target.scrollIntoView({ behavior: 'smooth' });
         }
       });
     });
+
+    // Efeito pulsante extra no card PIX
+    const pixCard = document.querySelector('.pix-main-card');
+    if(pixCard) {
+      setInterval(() => {
+        pixCard.style.transition = 'box-shadow 1.5s';
+        pixCard.style.boxShadow = '0 0 60px #0088ff80, 0 0 8px #ffffff50 inset';
+        setTimeout(() => pixCard.style.boxShadow = '0 0 45px #0077ff50, 0 0 8px #ffffff30 inset', 400);
+      }, 3000);
+    }
   })();
 </script>
-
-<style>
-  .copy-feedback {
-    min-height: 28px;
-    font-weight: 500;
-  }
-  .btn i {
-    pointer-events: none;
-  }
-  code {
-    font-family: 'SF Mono', 'Menlo', monospace;
-  }
-  .section-phone .glass-card {
-    border: 1px solid #a97cf2;
-  }
-</style>
 </body>
 </html>
